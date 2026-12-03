@@ -13,7 +13,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+
 
 </div>
 
@@ -26,15 +26,57 @@
 
 ---
 
-##  Objetivos de Aprendizado
+## Objetivos de Aprendizado
 
-O **StockFlow** foi desenvolvido para simular o ciclo de vida completo do software dentro de um ambiente corporativo, extrapolando os requisitos padrão de projetos acadêmicos e focando em **padrões de mercado competitivos**.
+O StockFlow foi desenvolvido para praticar o ciclo completo de um software, da modelagem do banco à validação com integração contínua.
 
-* **Integração ponta a ponta**: Conexão entre interface em React + TypeScript, API REST em .NET e banco relacional MySQL (`stockflow_db`).
-* **Processo Orientado a Git e Issues**: Gestão do repositório baseada em branches de funcionalidade (`feature/`, `fix/`, `docs/`), PRs revisados com checklists detalhados e rastreabilidade total de marcos (Milestones) e Issues no GitHub.
-* **Fluxo de trabalho organizado no GitHub**: Branches temáticas, `PULL_REQUEST_TEMPLATE.md`, checklists por issue e pipelines dedicadas de CI (`backend-ci.yml` e `frontend-ci.yml`).
-* **Resiliência a falhas e validação de dados**: Tratamento de valores nulos (`DBNull`) no acesso ao banco, validações de regras de negócio e feedback visual consistente com toasts e modais de confirmação.
-* **Interface e experiência do usuário**: Componentes responsivos com Bootstrap 5, filtros combinados, projeção de saldo em tempo real e formatação monetária em `R$`.
+* **Integração ponta a ponta:** interface em React + TypeScript, API REST em .NET e banco relacional MySQL (`stockflow_db`).
+* **Fluxo de trabalho no GitHub:** branches por tipo de alteração (`feature/`, `fix/`, `docs/`), template de Pull Request (`PULL_REQUEST_TEMPLATE.md`), issues com checklists e milestones.
+* **Integração contínua:** workflows separados para o back-end (`backend-ci.yml`) e o front-end (`frontend-ci.yml`).
+* **Resiliência e validação de dados:** tratamento de valores nulos (`DBNull`) no acesso ao banco, validações de regras de negócio e feedback visual com toasts e modais de confirmação.
+* **Interface:** componentes responsivos com Bootstrap 5, filtros combinados, projeção de saldo em tempo real e formatação monetária em R$.
+
+---
+
+## Arquitetura
+
+O sistema é organizado em três camadas: interface (React), API (ASP.NET Core) e banco de dados (MySQL).
+
+```mermaid
+flowchart LR
+    subgraph FE["Front-end (React, TypeScript, Vite)"]
+        direction TB
+        R1["/dashboard"]
+        R2["/produtos"]
+        R3["/movimentacoes"]
+        R4["/financeiro"]
+    end
+
+    subgraph BE["Back-end (ASP.NET Core Web API)"]
+        direction TB
+        C["Controllers<br/>Dashboard, Financeiro, Movimentações"]
+        S["Regras de negócio e DTOs"]
+        RP["Repositórios<br/>(ex.: FinanceiroRepository)"]
+        C --> S --> RP
+    end
+
+    subgraph DB["MySQL (stockflow_db)"]
+        direction TB
+        T1[("produtos")]
+        T2[("movimentacoes_estoque")]
+        T3[("lancamentos_financeiros")]
+    end
+
+    FE <-->|"HTTP / JSON"| BE
+    BE <-->|"MySqlConnector (ADO.NET)"| DB
+```
+
+| Item de infraestrutura | Local |
+| :--- | :--- |
+| Criação do esquema | `src/db/scripts/CREATE_SCHEMA.sql` |
+| Dados de exemplo | `src/db/scripts/SEED.sql` |
+| Banco via Docker | `src/db/docker-compose.yml` |
+
 
 ---
 
@@ -121,7 +163,7 @@ mini-erp-dotnet-react/
 
 ### 1. Clonar o Repositório
 ```bash
-git clone https://github.com/lauramorgadobastos/mini-erp-dotnet-react
+git clone https://github.com/lauramorgadobastos/mini-erp-dotnet-react.git
 cd mini-erp-dotnet-react
 ```
 
@@ -158,7 +200,6 @@ Você pode me encontrar nos canais abaixo:
 [![GitHub](https://img.shields.io/badge/GitHub-4C1D95?style=for-the-badge&logo=github&logoColor=fff)](https://github.com/lauramorgadobastos)
 [![Email](https://img.shields.io/badge/Email-4C1D95?style=for-the-badge&logo=gmail&logoColor=fff)](mailto:laura.bastosmorgado27@gmail.com)
 
----
 
 ##  Licença
 
